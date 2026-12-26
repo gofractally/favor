@@ -15,7 +15,8 @@
       "invite",
       "profiles",
       "transact"
-    ]
+    ],
+    "requireDocs": true
   },
   "units": [
     {

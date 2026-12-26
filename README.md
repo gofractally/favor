@@ -37,3 +37,14 @@ The SDK provides React, the common library and Rust build inputs. The [QR encode
 The test-only [clock](tests/clock.ts) advances the model's timer while preserving the ordering of callbacks and pending promises. It lets the tests verify the 50 ms refresh threshold without sleeping between events. Production browser timers are unchanged.
 
 Use the [native suites](native/README.md) for the real contract, query, plugin and terminal host. The service tests install the two Wasm files produced by PsiDE on disposable chains.
+
+## TypeScript and API documentation
+
+The [API guide](docs/API.md) gives the query endpoints, client methods, authorization rules and request lifecycle. Use Node 22 or later with the PsiDE kit directory containing `typecheck.mjs`. On macOS that directory is `PsiDE.app/Contents/Resources/lib/PsiDE` inside the app bundle. No npm installation is needed.
+
+```sh
+node scripts/typecheck.mjs /path/to/PsiDE-kit
+node scripts/typecheck.mjs /path/to/PsiDE-kit ../favor-release/schema
+```
+
+The first command runs the SDK's strict checker over both web entries, their TypeScript modules and the browser tests. The SDK checks calls into JavaScript using local declarations. The second command also validates the [contract](docs/favor.rs) and [query service](docs/favor-rpc.rs) annotations against the built schema files. Supply the schema directory from your own clean build.
