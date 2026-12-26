@@ -48,3 +48,17 @@ node scripts/typecheck.mjs /path/to/PsiDE-kit ../favor-release/schema
 ```
 
 The first command runs the SDK's strict checker over both web entries, their TypeScript modules and the browser tests. The SDK checks calls into JavaScript using local declarations. The second command also validates the [contract](docs/favor.rs) and [query service](docs/favor-rpc.rs) annotations against the built schema files. Supply the schema directory from your own clean build.
+
+## Psibase workspace
+
+This repository owns the app sources and tests. Psibase pins a checkout at
+`packages/user/Favor/app`. Edit shared files here and update the pin
+after testing. The `platform/` directory holds workspace-specific entry points,
+tests and implementation files that depend on the host version or layout.
+Paths in those files are relative to their locations in `packages/user/Favor`.
+
+The platform tests exercise the active claim and stored-code interfaces. The Node runner applies the host and timer substitutions from `tests/pside.json` to the shared browser cases.
+
+Run `npm ci`, `npm run build` and `npm test` from
+`packages/user/Favor/ui` in a configured Psibase checkout to check the
+workspace integration. Use PsiDE’s Tests panel for the standalone project.
