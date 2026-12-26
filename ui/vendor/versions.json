@@ -1,0 +1,21 @@
+{
+  "entry": "qrcode/lib/browser.js",
+  "sha256": "21a74b533f5fbd959970368e14cee3bb3c8bad4fff367a35bc11927006590603",
+  "dependencies": {
+    "dijkstrajs": {
+      "version": "1.0.3",
+      "license": "MIT",
+      "integrity": "sha512-qiSlmBq9+BCdCA/L46dw8Uy93mloxsPSbwnm5yrKn2vMPiy8KyAskTF6zuV/j5BMsmOGZDPs7KjU+mjb670kfA=="
+    },
+    "qrcode": {
+      "version": "1.5.4",
+      "license": "MIT",
+      "integrity": "sha512-1ca71Zgiu6ORjHqFBDpnSMTR2ReToX4l1Au1VFLyVeBTFavzQnv5JxMFr3ukHVKpSrSA2MCk0lNJSykjUfz7Zg=="
+    },
+    "esbuild": {
+      "version": "0.21.5",
+      "license": "MIT",
+      "integrity": "sha512-mg3OPMV4hXywwpoDxu3Qda5xCKQi+vCTZq8S9J/EpkhB2HzKXq4SNFZE3+NK93JYxc8VMSep+lOUSC/RVKaBqw=="
+    }
+  }
+}

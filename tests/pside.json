@@ -1,0 +1,27 @@
+{
+  "entry": "tests/web.ts",
+  "imports": {
+    "node:test": "tests/web-spec.mjs",
+    "node:assert/strict": "tests/web-assert.mjs",
+    "react-dom/server": "tests/vendor/static.mjs"
+  },
+  "preamble": {
+    "ui/src/app.tsx": "import {view as window} from \"../../tests/host\";",
+    "ui/src/app.test.tsx": "import { file } from \"../../tests/web-spec.mjs\"; file(\"Favor screens\");",
+    "ui/src/forms.test.tsx": "import { file } from \"../../tests/web-spec.mjs\"; file(\"Forms\");",
+    "ui/src/invited.test.ts": "import { file } from \"../../tests/web-spec.mjs\"; file(\"Invitation and welcome\");",
+    "ui/src/model.test.ts": "import { file } from \"../../tests/web-spec.mjs\"; file(\"Plugin and model\");",
+    "ui/src/pure.test.ts": "import { file } from \"../../tests/web-spec.mjs\"; file(\"Records and links\");",
+    "ui/src/quiet.test.ts": "import { file } from \"../../tests/web-spec.mjs\"; file(\"Input privacy\");",
+    "ui/test/money.test.mjs": "import { file } from \"../../tests/web-spec.mjs\"; file(\"Amounts and units\");",
+    "ui/test/goodwill.test.mjs": "import { file } from \"../../tests/web-spec.mjs\"; file(\"Good will\");",
+    "ui/src/model.ts": "import {setTimeout,clearTimeout} from \"../../tests/clock\";"
+  },
+  "worker": {
+    "library": "favor-core",
+    "output": "site/ledger-tests.wasm"
+  },
+  "artifacts": [
+    "site/ledger-tests.wasm"
+  ]
+}

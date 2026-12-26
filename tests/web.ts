@@ -1,0 +1,11 @@
+import "../ui/src/app.test.tsx";
+import "../ui/src/forms.test.tsx";
+import "../ui/src/invited.test.ts";
+import "../ui/src/model.test.ts";
+import "../ui/src/pure.test.ts";
+import "../ui/src/quiet.test.ts";
+import "../ui/test/money.test.mjs";
+import "../ui/test/goodwill.test.mjs";
+import "./browser.test";
+import "./ledger.test";
+import "./web-run.mjs";

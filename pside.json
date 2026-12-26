@@ -1,0 +1,147 @@
+{
+  "name": "Favor",
+  "format": "network-v1",
+  "entry": "ui/src/main.tsx",
+  "web": {
+    "workers": {
+      "welcome.js": "ui/src/welcome.ts"
+    }
+  },
+  "network": {
+    "name": "Favor",
+    "interfaces": [
+      "accounts",
+      "http",
+      "invite",
+      "profiles",
+      "transact"
+    ]
+  },
+  "units": [
+    {
+      "name": "chacha20",
+      "role": "library",
+      "root": "rust/chacha20",
+      "dependencies": [
+        "cfg_if",
+        "cipher",
+        "zeroize"
+      ]
+    },
+    {
+      "name": "poly1305",
+      "role": "library",
+      "root": "rust/poly1305",
+      "dependencies": [
+        "opaque_debug",
+        "universal_hash"
+      ]
+    },
+    {
+      "name": "chacha20poly1305",
+      "role": "library",
+      "root": "rust/chacha20poly1305",
+      "dependencies": [
+        "aead",
+        "cipher",
+        "chacha20",
+        "poly1305",
+        "zeroize"
+      ]
+    },
+    {
+      "name": "favor-core",
+      "role": "library",
+      "root": "rust/favor-core",
+      "dependencies": [
+        "psio",
+        "chacha20poly1305",
+        "hmac",
+        "sha2"
+      ]
+    },
+    {
+      "name": "favor",
+      "role": "library",
+      "root": "rust/favor",
+      "dependencies": [
+        "favor-core",
+        "psio",
+        "psibase",
+        "psibase_service",
+        "serde",
+        "serde_json"
+      ]
+    },
+    {
+      "name": "favor-service",
+      "role": "service",
+      "root": "rust/favor-service",
+      "dependencies": [
+        "favor",
+        "psio"
+      ]
+    },
+    {
+      "name": "r-favor",
+      "role": "query",
+      "root": "rust/r-favor",
+      "dependencies": [
+        "psio",
+        "psibase",
+        "psibase_service",
+        "serde",
+        "serde_json",
+        "favor",
+        "favor-core"
+      ]
+    },
+    {
+      "name": "favor-client-api",
+      "role": "library",
+      "root": "rust/favor-client-api",
+      "dependencies": [
+        "favor-core",
+        "psio",
+        "psibase_client_plugin"
+      ]
+    },
+    {
+      "name": "profiles-client-api",
+      "role": "library",
+      "root": "rust/profiles-client-api",
+      "dependencies": [
+        "psio",
+        "psibase_client_plugin"
+      ]
+    },
+    {
+      "name": "favor-client-plugin",
+      "role": "plugin",
+      "root": "rust/favor-client-plugin",
+      "dependencies": [
+        "psio",
+        "psibase",
+        "psibase_client_plugin",
+        "favor-client-api",
+        "profiles-client-api",
+        "favor",
+        "favor-core",
+        "serde",
+        "serde_json"
+      ]
+    },
+    {
+      "name": "favor-cli-view",
+      "role": "cli",
+      "root": "rust/favor-cli-view",
+      "dependencies": [
+        "psio",
+        "psibase_client_plugin",
+        "favor-client-api",
+        "favor-core",
+        "ratatui"
+      ]
+    }
+  ]
+}

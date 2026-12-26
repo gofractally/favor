@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "interfaces": {
+    "accounts": {
+      "sha256": "fb6792a9f45e35316fc6e475f5d70a78b3ecbc6d8305abb24d1e0a62a51f0f97",
+      "methods": [
+        "exists",
+        "getAccount"
+      ]
+    },
+    "http": {
+      "sha256": "cd1ecacc39fcc05c427144814de9494187b669e814014734a751d95f8cdd4b7e",
+      "methods": [
+        "rootHost"
+      ]
+    },
+    "invite": {
+      "sha256": "b42b6e9257c436ec648a4ec3303e8176b7b185c4f33cb82363db5b346b62ea19",
+      "methods": [
+        "getInvite"
+      ]
+    },
+    "profiles": {
+      "sha256": "6a100fc2343a653580c7ea504a8b2d9fac184cacae1e48d0dfba202fb1002729",
+      "methods": [
+        "getProfile"
+      ]
+    },
+    "transact": {
+      "sha256": "79152b381463b80b1a6bb59329d94d47fc41c6789a40526385b0e86c62cd1818",
+      "methods": [
+        "currentBlock"
+      ]
+    }
+  },
+  "libraries": {}
+}
