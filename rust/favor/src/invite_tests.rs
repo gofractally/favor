@@ -101,9 +101,8 @@ impl World {
                 FAVOR_QUERIES,
                 0,
                 0,
-                include_bytes!(env!("FAVOR_TEST_QUERY_SERVICE"))
-                    .to_vec()
-                    .into(),
+                include_bytes!(env!("FAVOR_TEST_QUERY_SERVICE")).len() as u32,
+                psibase::code_not_compressed(include_bytes!(env!("FAVOR_TEST_QUERY_SERVICE"))),
             )
             .get()
             .unwrap();
@@ -1792,7 +1791,9 @@ impl World {
         let trx = Transaction {
             tapos: Tapos {
                 expiration: TimePointSec::epoch() + Seconds::from_ticks(now + 10 + n as i64),
-                refBlockSuffix: 0,
+                claimBudget: key.map_or(0, |key| self.chain.signature_budget(&[
+                    psibase::verifier_for(&key.public).unwrap(),
+                ])),
                 flags: Tapos::DO_NOT_BROADCAST_FLAG,
                 refBlockIndex: 0,
             },

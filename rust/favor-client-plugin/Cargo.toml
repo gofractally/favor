@@ -1,0 +1,20 @@
+[package]
+name = "favor-client-plugin"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+psio = "*"
+psibase = "*"
+psibase_client_plugin = "*"
+favor-client-api = { path = "../favor-client-api" }
+profiles-client-api = { path = "../profiles-client-api" }
+favor = { path = "../favor" }
+favor-core = { path = "../favor-core" }
+serde = "*"
+serde_json = "*"

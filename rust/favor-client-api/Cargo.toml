@@ -1,0 +1,14 @@
+[package]
+name = "favor-client-api"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[dependencies]
+favor-core = { path = "../favor-core" }
+psio = "*"
+psibase_client_plugin = "*"

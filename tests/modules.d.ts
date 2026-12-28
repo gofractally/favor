@@ -1,4 +1,4 @@
-// The names in tests/pside.json resolve to the checkout's own test support.
+// The names in tests/suite.json resolve to the checkout's own test support.
 declare module "node:test" {
     export function test(name: string, run: () => void | Promise<void>): void;
     export function afterEach(run: () => void | Promise<void>): void;

@@ -46,7 +46,7 @@ export const assert = Object.assign(check, {
   },
 });
 
-// File labels are assigned by the browser-only preambles in pside.json.
+// File labels are assigned by the browser-only preambles in tests/suite.json.
 let current;
 export function file(name) {
   current = {name,tests:[],after:[]};

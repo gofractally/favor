@@ -1,0 +1,22 @@
+account = "favor"
+
+[service]
+source = "rust/favor-service"
+
+[query]
+source = "rust/r-favor"
+
+[plugin]
+source = "rust/favor-client-plugin"
+
+[cli]
+source = "rust/favor-cli-view"
+
+[pages]
+source = "site"
+entry = "ui/src/main.tsx"
+single-page = true
+
+[dependencies]
+"profiles" = "Show display names and pictures for the people in your list."
+"invite" = "Check a new account’s invitation and offer the suggested good will on the welcome screen."

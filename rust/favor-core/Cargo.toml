@@ -1,0 +1,15 @@
+[package]
+name = "favor-core"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[dependencies]
+psio = "*"
+chacha20poly1305 = { path = "../chacha20poly1305" }
+hmac = "*"
+sha2 = "*"

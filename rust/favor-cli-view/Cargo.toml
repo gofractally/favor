@@ -1,0 +1,16 @@
+[package]
+name = "favor-cli-view"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+psio = "*"
+psibase_client_plugin = "*"
+favor-client-api = { path = "../favor-client-api" }
+favor-core = { path = "../favor-core" }
+ratatui = "*"

@@ -5,7 +5,7 @@ Favor lets two people keep a nonbinding record of favors given and returned. Bot
 ## Build, test and run
 
 1. In PsiDE open this folder or clone **gofractally/favor**. Use a kit with the system SDK pinned in [pside.lock](pside.lock).
-2. Open **Tests → Discover** to list the tests in the working files. Select one case, a suite or **Run all**. The first run compiles the Rust ledger, routing and envelope tests from this checkout. Repeat runs reuse that compilation until the inputs change.
+2. Choose **Tests** → **Run all** or run `psidk test .`. Use `psidk test . --list` for the case names. The first run compiles the Rust ledger, routing and envelope tests from this checkout. Repeat runs reuse that compilation until the inputs change.
 3. Choose **Build**. PsiDE verifies the five service interfaces before compiling the service, query service, client plugin, CLI and both web pages. The local SDK and the files in this repository suffice for building and browser testing offline.
 4. To exercise a live service, use **Run in Home** on your private development chain. Review the network package replacement and choose **Build & upgrade in Home**. Open Favor as a test user. In **People**, extend 1.50 HOUR to a second test user. Sign in as that user and check the same amount on the other side of the tie.
 
@@ -15,7 +15,7 @@ A new network needs a routing key provisioned once by the operator of **@favor**
 
 | Path | Responsibility |
 | --- | --- |
-| [pside.json](pside.json), [network.json](network.json) | Compiler inputs and package identity for **@favor** and **@favor+1** |
+| [app.toml](app.toml), [network.json](network.json) | Compiler inputs and package identity for **@favor** and **@favor+1** |
 | [rust/favor-core](rust/favor-core/src) | Unit table, receipts, routing, quote envelopes and pure Rust tests |
 | [rust/favor](rust/favor/src), [rust/favor-service](rust/favor-service/src) | Contract, tables and service entry |
 | [rust/r-favor](rust/r-favor/src) | Private queries and [schema](rust/r-favor/query.graphql) |
@@ -44,7 +44,7 @@ The [API guide](docs/API.md) gives the query endpoints, client methods, authoriz
 
 ```sh
 node scripts/typecheck.mjs /path/to/PsiDE-kit
-node scripts/typecheck.mjs /path/to/PsiDE-kit ../favor-release/schema
+node scripts/typecheck.mjs /path/to/PsiDE-kit ../favor-release/server
 ```
 
 The first command runs the SDK's strict checker over both web entries, their TypeScript modules and the browser tests. The SDK checks calls into JavaScript using local declarations. The second command also validates the [contract](docs/favor.rs) and [query service](docs/favor-rpc.rs) annotations against the built schema files. Supply the schema directory from your own clean build.
