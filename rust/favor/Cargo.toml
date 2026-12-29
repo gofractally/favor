@@ -14,4 +14,6 @@ psio = "*"
 psibase = "*"
 psibase_service = "*"
 serde = "*"
+
+[dev-dependencies]
 serde_json = "*"
