@@ -16,4 +16,6 @@ psibase_service = "*"
 serde = "*"
 
 [dev-dependencies]
+invite-service = "=0.29.0"
+tokens-service = "=0.29.0"
 serde_json = "*"

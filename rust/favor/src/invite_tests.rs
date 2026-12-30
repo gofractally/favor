@@ -17,9 +17,9 @@ use p256::pkcs8::DecodePrivateKey;
 use psibase::services::accounts::{NewAccountMode, Wrapper as Accounts};
 use psibase::services::auth_sig::{KeySpec, SubjectPublicKeyInfo};
 use psibase::services::credentials::CREDENTIAL_SENDER;
-use psibase::services::invite::{self, InvPayload, Wrapper as Invite};
+use invite_service::{self as invite, InvPayload, Wrapper as Invite};
 use psibase::services::token_types::Quantity;
-use psibase::services::tokens::{self, Address, AddressRow, Kind, Wrapper as Tokens, STATE_ACCEPT};
+use tokens_service::{self as tokens, Address, AddressRow, Kind, Wrapper as Tokens, STATE_ACCEPT};
 use psibase::services::virtual_server::{fuel_address, Wrapper as VirtualServer};
 use psibase::tester::PRODUCER_ACCOUNT;
 use psibase::*;
@@ -1305,11 +1305,11 @@ fn which_account_an_invite_made_is_told_to_its_inviter_alone(chain: Chain) -> Re
         .unwrap();
     assert_eq!(
         (by_inviter.state, by_inviter.account),
-        (psibase::services::invite::GIFT_USED, newcomer)
+        (invite::GIFT_USED, newcomer)
     );
     assert_eq!(
         (by_other.state, by_other.inviter, by_other.account.value),
-        (psibase::services::invite::GIFT_USED, INVITER, 0)
+        (invite::GIFT_USED, INVITER, 0)
     );
     let list_of = |sender: AccountNumber| {
         Invite::push_from(&w.chain, sender)

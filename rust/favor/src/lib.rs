@@ -40,12 +40,13 @@ pub fn capacity(line: &Line, from: AccountNumber) -> u64 {
     value.max(0) as u64
 }
 pub fn now() -> i64 {
-    psibase::seconds_of(
-        psibase::services::transact::Wrapper::call()
-            .currentBlock()
-            .time,
-    )
-    .ticks()
+    // Read only the time. The optional producer consensus in the network
+    // header may contain verifier hashes unfamiliar to the build toolchain.
+    use psibase::{call_or_abort, get_service, services::transact, BlockHeader, BlockHeaderPsszAccessors};
+    let act = transact::Wrapper::pack_from(get_service()).currentBlock();
+    let bytes = call_or_abort(act.sender, act.service, act.method, &act.rawData, 0);
+    let time = psio::PsszView::<BlockHeader>::trusted(&bytes).time();
+    i64::from(u32::from_le_bytes(time.bytes().try_into().unwrap()))
 }
 pub fn route_key() -> Result<RouteKey, &'static str> {
     RouteKeys::with_service(Wrapper::SERVICE)
