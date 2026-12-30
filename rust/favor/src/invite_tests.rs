@@ -17,9 +17,9 @@ use p256::pkcs8::DecodePrivateKey;
 use psibase::services::accounts::{NewAccountMode, Wrapper as Accounts};
 use psibase::services::auth_sig::{KeySpec, SubjectPublicKeyInfo};
 use psibase::services::credentials::CREDENTIAL_SENDER;
-use psibase::services::invite::{self, InvPayload, Wrapper as Invite};
+use invite_service::{self as invite, InvPayload, Wrapper as Invite};
 use psibase::services::token_types::Quantity;
-use psibase::services::tokens::{self, Address, AddressRow, Kind, Wrapper as Tokens, STATE_ACCEPT};
+use tokens_service::{self as tokens, Address, AddressRow, Kind, Wrapper as Tokens, STATE_ACCEPT};
 use psibase::services::virtual_server::{fuel_address, Wrapper as VirtualServer};
 use psibase::tester::PRODUCER_ACCOUNT;
 use psibase::*;
@@ -330,15 +330,15 @@ impl World {
             actions,
             claims: keys
                 .iter()
-                .map(|key| Claim {
-                    service: psibase::verifier_for(&key.public).unwrap(),
-                    rawData: key.public.clone().into(),
-                })
+                .map(|key| self.chain.key_claim(&key.public))
                 .collect(),
         };
+        trx.tapos.claimBudget = self.chain.signature_budget(
+            &keys.iter().map(|key| psibase::verifier_for(&key.public).unwrap()).collect::<Vec<_>>(),
+        );
         self.chain.fill_tapos(&mut trx, 2);
         let packed = psio::to_pssz(&trx);
-        let digest = psibase::sha256(&packed);
+        let digest = self.chain.signed_hash(&packed);
         let proofs = keys
             .iter()
             .map(|key| {
@@ -1305,11 +1305,11 @@ fn which_account_an_invite_made_is_told_to_its_inviter_alone(chain: Chain) -> Re
         .unwrap();
     assert_eq!(
         (by_inviter.state, by_inviter.account),
-        (psibase::services::invite::GIFT_USED, newcomer)
+        (invite::GIFT_USED, newcomer)
     );
     assert_eq!(
         (by_other.state, by_other.inviter, by_other.account.value),
-        (psibase::services::invite::GIFT_USED, INVITER, 0)
+        (invite::GIFT_USED, INVITER, 0)
     );
     let list_of = |sender: AccountNumber| {
         Invite::push_from(&w.chain, sender)
@@ -1797,17 +1797,14 @@ impl World {
                 flags: Tapos::DO_NOT_BROADCAST_FLAG,
                 refBlockIndex: 0,
             },
-            actions: vec![psibase::login_action(account, app, "psibase.io")],
+            actions: vec![psibase::login_action(account, app, "psibase.io", n)],
             claims: key
                 .iter()
-                .map(|key| Claim {
-                    service: psibase::verifier_for(&key.public).unwrap(),
-                    rawData: key.public.clone().into(),
-                })
+                .map(|key| self.chain.key_claim(&key.public))
                 .collect(),
         };
         let packed = psio::to_pssz(&trx);
-        let digest = psibase::sha256(&packed);
+        let digest = psibase::signed_hash(&Default::default(), &psibase::sha256(&packed));
         let proofs = key
             .iter()
             .map(|key| {

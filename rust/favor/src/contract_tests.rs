@@ -1610,7 +1610,7 @@ fn seven_hops_succeed_eight_hops_fail_and_route_replays_on_fresh_chain() {
 #[test]
 fn signed_transactions_require_the_senders_key_and_valid_signature() {
     use p256::{
-        ecdsa::{signature::Signer, Signature, SigningKey},
+        ecdsa::{signature::hazmat::PrehashSigner, Signature, SigningKey},
         pkcs8::EncodePublicKey,
     };
     let f = Fixture::new();
@@ -1638,12 +1638,11 @@ fn signed_transactions_require_the_senders_key_and_valid_signature() {
     let sign = |actions: Vec<Action>, claim: &SigningKey, signer: &SigningKey| {
         let mut signed = f.signed_transaction(actions);
         let mut tx = signed.transaction.decode().unwrap();
-        tx.claims = vec![Claim {
-            service: psibase::verifier_for(&public(claim)).unwrap(),
-            rawData: public(claim).into(),
-        }];
+        let key = public(claim);
+        tx.claims = vec![f.chain.key_claim(&key)];
+        tx.tapos.claimBudget = f.chain.signature_budget(&[psibase::verifier_for(&key).unwrap()]);
         let bytes = psio::to_pssz(&tx);
-        let sig: Signature = signer.sign(&bytes);
+        let sig: Signature = signer.sign_prehash(&f.chain.signed_hash(&bytes)).unwrap();
         // The verifiers only accept the low-S form.
         let sig = sig.normalize_s().unwrap_or(sig);
         signed.transaction = psio::pssz::Nested::unchecked(bytes);
