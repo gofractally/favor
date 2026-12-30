@@ -13,7 +13,7 @@ psio = "*"
 psibase = "*"
 psibase_client_plugin = "*"
 favor-client-api = { path = "../favor-client-api" }
-profiles-client-api = { path = "../profiles-client-api" }
+profiles-client-api = { path = "../../libraries/profiles-client-api" }
 favor = { path = "../favor" }
 favor-core = { path = "../favor-core" }
 serde = "*"

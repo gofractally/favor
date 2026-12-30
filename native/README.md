@@ -2,6 +2,8 @@
 
 The browser tests open directly in PsiDE. These additional suites use a local Rust toolchain and the pinned platform Cargo workspace. Install Git, Python 3.12 or later, Rustup and the matching Psibase developer tools. Use local Git checkouts containing Psibase `dcea9c728f779e3fd1c2b515b4c639d3470f5dba` and PSIO `c9504032f069cdb49c6d6b7f6cf6a7add4a0413d`. When PSIO is checked out at `external/psio`, omit `--psio`.
 
+**Native prerequisite** — Even with `--source`, the runner needs Psinet’s `tools/native-workspace.py` and `tools/app-deps.py`. For a standalone clone, pass `--psinet /path/to/psinet` unless Psibase is checked out at `psinet/psibase`. By default it reads the exact provider commits from the local Psinet mirrors. To supply the libraries yourself, use `--source DIR` with a directory of CID folders or a project containing `libraries/`. Pin verification runs in a temporary cache using `psidk` on PATH or `--psidk /path/to/psidk`.
+
 From this repository's root, run the host tests with
 
 ```sh
@@ -11,7 +13,7 @@ python3 native/test.py --psibase /path/to/psibase --psio /path/to/psio
 
 The helper exports the pinned manifests, lock and support crates to scratch storage. It replaces each app source tree and integration test directory from this checkout. For Cargo it moves the two independent routing and envelope modules back to the service crate, preserving the original dependency graph. The host invocation includes the Python rejection checks and the Rust core, service, query, plugin, API and terminal tests.
 
-For the contract integration suite, build a clean release in PsiDE or use the matching CLI. Pass the folder containing `server/favor.wasm` and `server/favor+1.wasm` to the test runner. The SDK package directory must include InviteService and the default package sets.
+For the contract integration suite, build a clean release in PsiDE or use the matching CLI. Pass the folder containing `server/favor.wasm` and `server/favor-query.wasm` to the test runner. The SDK package directory must include InviteService and the default package sets.
 
 ```sh
 pside build . --out ../favor-release

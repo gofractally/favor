@@ -1,6 +1,7 @@
 """Run Favor host tests or load the exact PsiDE Wasm into disposable psitest chains."""
 import argparse
 import os
+import runpy
 from pathlib import Path
 import shutil
 import subprocess
@@ -31,7 +32,7 @@ def replace(tree, target):
     shutil.copytree(tree, target)
 
 
-def stage(temp, platform, psio):
+def stage(temp, platform, psio, inputs):
     root = temp / "platform"
     export(platform, PSIBASE, root, "packages", "rust", "external/psizam-artifact-codec",
            "apps", "APPS.toml")
@@ -47,7 +48,8 @@ def stage(temp, platform, psio):
         ("favor-cli-view", "cli-view"),
         ("profiles-client-api", "../Profiles/client-plugin/api"),
     ]:
-        replace(ROOT / "rust" / source / "src", app / target / "src")
+        replace(inputs.crate(source) / "src", app / target / "src")
+    inputs.link(workspace, {"Favor/service": ["tokens-service", "invite-service"]})
     for target in ["client-plugin", "cli-view"]:
         replace(ROOT / "native" / target / "tests", app / target / "tests")
     # Restore Cargo's original module boundary for its locked workspace.
@@ -72,10 +74,19 @@ def main():
     parser.add_argument("--chain", type=Path, help="Test the service Wasm from this PsiDE release folder")
     parser.add_argument("--cargo-psibase", default="cargo-psibase")
     parser.add_argument("--psitest", default="psitest-rs")
+    parser.add_argument("--source", type=Path, help="Directory of provider CIDs or materialized library roots")
+    parser.add_argument("--psidk", default="psidk", help="Path to the matching CID-aware SDK")
+    parser.add_argument("--psinet", type=Path, help="Psinet checkout, defaults to PSIBASE/..")
     args = parser.parse_args()
+    psinet = args.psinet or args.psibase.resolve().parent
+    helper = psinet / "tools/native-workspace.py"
+    if not helper.is_file():
+        parser.error("Use --psinet to select the Psinet native test adapter")
+    fixture = runpy.run_path(str(helper))["Fixture"]
     env = dict(os.environ, RUSTUP_TOOLCHAIN=RUST)
     with TemporaryDirectory(prefix="favor-native-") as tmp:
         scratch = Path(tmp)
+        inputs = fixture(ROOT, scratch, args.psidk, args.source)
         target = Path(env.get("CARGO_TARGET_DIR", scratch / "target")).resolve()
         if target.is_relative_to(ROOT):
             parser.error("choose CARGO_TARGET_DIR outside the Favor project")
@@ -86,7 +97,7 @@ def main():
                 parser.error("use --cargo-psibase and --psitest to select the installed tools")
             if not env.get("PSIBASE_DATADIR"):
                 parser.error("set PSIBASE_DATADIR to the SDK directory containing packages")
-            for name, file in [("FAVOR_TEST_SERVICE", "favor.wasm"), ("FAVOR_TEST_QUERY_SERVICE", "favor+1.wasm")]:
+            for name, file in [("FAVOR_TEST_SERVICE", "favor.wasm"), ("FAVOR_TEST_QUERY_SERVICE", "favor-query.wasm")]:
                 wasm = args.chain.resolve() / "server" / file
                 if not wasm.is_file():
                     parser.error("missing PsiDE output " + str(wasm))
@@ -100,7 +111,7 @@ def main():
             command = ["cargo", "test", "--release", "--locked", "--target", host, "--target-dir", target,
                        "-p", "favor-core", "-p", "favor", "-p", "r-favor", "-p", "favor-client-api",
                        "-p", "favor-client-plugin", "-p", "favor-cli-view"]
-        workspace = stage(scratch, args.psibase, args.psio or args.psibase / "external/psio")
+        workspace = stage(scratch, args.psibase, args.psio or args.psibase / "external/psio", inputs)
         subprocess.run(command, cwd=workspace, env=env, check=True)
 
 
