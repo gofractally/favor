@@ -303,7 +303,7 @@ async fn ask(fields: String) -> Result<(Value, u32)> {
 /// One action of the favor service, as a transaction: shown, signed, pushed.
 async fn push(action: psibase::Action) -> Result<host::Applied> {
     let mut transaction = host::transaction();
-    transaction.add(action.method.to_string(), action.rawData.to_vec());
+    transaction.add(action.method, action.rawData.to_vec());
     let applied = transaction.submit().await.map_err(plain)?;
     emit().changed();
     Ok(applied)
@@ -317,7 +317,7 @@ fn done(
     Done {
         text: text.into(),
         block: applied.block.as_ref().map_or(0, |block| block.number),
-        transaction: applied.id,
+        transaction: applied.id.map(psio::to_hex_lower).unwrap_or_default(),
         reference,
     }
 }
