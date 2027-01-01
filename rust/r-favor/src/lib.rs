@@ -96,11 +96,7 @@ mod service {
     // an answer. A number that spells nothing and has no row in Accounts
     // has no name: the field fails, in words (`words::spelled`).
     fn account_name(id: AccountNumber) -> Answer<String> {
-        Ok(spelled(id, |id| {
-            psibase::services::accounts::Wrapper::call()
-                .getAccount(id)
-                .map(|row| row.display_name())
-        })?)
+        Ok(spelled(id, psibase::services::accounts::numbered_name)?)
     }
 
     fn tie_of(line: &Line, you: AccountNumber) -> Answer<Tie> {
